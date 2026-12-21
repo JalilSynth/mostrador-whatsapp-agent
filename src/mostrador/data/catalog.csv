@@ -1,0 +1,53 @@
+sku,name,price,unit,stock,keywords
+CEM-GRIS-50,Cemento gris 50 kg,248.00,bulto,140,cemento portland construccion mezcla
+CEM-GRIS-25,Cemento gris 25 kg,136.00,bulto,60,cemento portland construccion mezcla medio
+CEM-BLANCO-25,Cemento blanco 25 kg,219.00,bulto,22,cemento blanco acabado
+CAL-25,Cal hidratada 25 kg,79.00,bulto,85,cal mezcla mortero
+YESO-40,Yeso para construccion 40 kg,142.00,bulto,30,yeso acabado muro
+PEGA-GRIS-20,Pegazulejo gris 20 kg,128.00,bulto,48,adhesivo pegapiso azulejo loseta
+PEGA-BLANCO-20,Pegazulejo blanco 20 kg,176.00,bulto,35,adhesivo pegapiso porcelanico azulejo
+BOQ-BLANCA-10,Boquilla blanca 10 kg,165.00,bulto,18,junta azulejo boquilla
+VAR-38-12,Varilla corrugada 3/8 pulgada 12 m,168.00,pieza,220,varilla acero refuerzo
+VAR-12-12,Varilla corrugada 1/2 pulgada 12 m,296.00,pieza,130,varilla acero refuerzo
+ALAMBRE-REC-1,Alambre recocido 1 kg,39.00,kilo,90,alambre amarre
+MALLA-66-1010,Malla electrosoldada 6x6 10/10 rollo 100 m2,3490.00,rollo,6,malla losa firme
+PIN-VIN-BL-4,Pintura vinilica blanca 4 L,389.00,galon,26,pintura interior pared muro
+PIN-VIN-BL-19,Pintura vinilica blanca 19 L,1590.00,cubeta,12,pintura interior pared muro cubeta
+PIN-ESM-NE-1,Esmalte negro brillante 1 L,179.00,litro,20,pintura metal herreria reja
+PIN-ESM-BL-1,Esmalte blanco brillante 1 L,179.00,litro,0,pintura metal herreria reja
+IMPER-5A-19,Impermeabilizante acrilico rojo 5 anos 19 L,1249.00,cubeta,15,impermeabilizante techo azotea goteras lluvia
+IMPER-3A-19,Impermeabilizante acrilico rojo 3 anos 19 L,899.00,cubeta,9,impermeabilizante techo azotea goteras lluvia
+THINNER-1,Thinner estandar 1 L,68.00,litro,40,solvente adelgazador diluir
+BROCHA-4,Brocha de cerda 4 pulgadas,58.00,pieza,33,brocha pintar
+RODILLO-9,Rodillo felpa 9 pulgadas con maneral,96.00,pieza,28,rodillo pintar
+TUBO-PVC-4,Tubo PVC sanitario 4 pulgadas 6 m,315.00,tramo,25,tubo drenaje pvc desague
+TUBO-PVC-2,Tubo PVC sanitario 2 pulgadas 6 m,148.00,tramo,40,tubo drenaje pvc desague
+CODO-PVC-4,Codo PVC sanitario 4 pulgadas 90 grados,34.00,pieza,70,codo conexion drenaje pvc
+TUBO-CPVC-12,Tubo CPVC 1/2 pulgada 3 m,62.00,tramo,55,tubo agua caliente cpvc
+PEGAMENTO-PVC,Pegamento para PVC 240 ml,84.00,pieza,36,cemento solvente pvc pegar tubo
+CINTA-TEFLON,Cinta teflon 1/2 pulgada 7 m,9.50,pieza,150,teflon rosca fuga
+LLAVE-JARDIN,Llave de jardin 1/2 pulgada bronce,119.00,pieza,24,llave nariz manguera grifo agua
+WC-ECO,Sanitario ecologico 4.8 L blanco,1890.00,pieza,5,taza bano wc inodoro escusado
+TINACO-1100,Tinaco 1100 L tricapa con accesorios,3290.00,pieza,4,tinaco agua deposito
+BOMBA-12HP,Bomba periferica 1/2 HP,1149.00,pieza,7,bomba agua presion
+CABLE-12-100,Cable THW calibre 12 negro rollo 100 m,1390.00,rollo,11,cable electrico instalacion
+CABLE-14-100,Cable THW calibre 14 negro rollo 100 m,920.00,rollo,13,cable electrico instalacion
+APAGADOR-SEN,Apagador sencillo con placa blanco,46.00,pieza,80,apagador interruptor luz switch
+CONTACTO-DUP,Contacto duplex aterrizado con placa blanco,58.00,pieza,75,contacto enchufe toma corriente
+FOCO-LED-9,Foco LED 9 W luz blanca,32.00,pieza,200,foco lampara bombilla luz
+FOCO-LED-9-CAL,Foco LED 9 W luz calida,32.00,pieza,160,foco lampara bombilla luz amarilla
+PASTILLA-20,Pastilla termomagnetica 1 polo 20 A,139.00,pieza,27,breaker interruptor termico centro carga
+CINTA-AISLAR,Cinta de aislar negra 18 m,24.00,pieza,95,cinta electrica aislante
+TALADRO-12,Taladro rotomartillo 1/2 pulgada 700 W,1290.00,pieza,8,taladro perforar herramienta electrica
+ESMERIL-412,Esmeriladora angular 4 1/2 pulgadas 850 W,989.00,pieza,6,pulidora cortar metal herramienta electrica
+DISCO-CORTE-412,Disco de corte metal 4 1/2 pulgadas,22.00,pieza,180,disco esmeril pulidora cortar
+BROCA-CON-14,Broca para concreto 1/4 pulgada,29.00,pieza,65,broca taladro muro
+MARTILLO-16,Martillo de una 16 oz,149.00,pieza,19,martillo clavo herramienta manual
+DESARM-6,Juego de 6 desarmadores,189.00,juego,14,destornillador desarmador herramienta manual
+FLEXO-5,Flexometro 5 m,89.00,pieza,31,cinta metrica medir
+PALA-CUAD,Pala cuadrada mango Y,215.00,pieza,12,pala excavar mezcla
+CARRETILLA-55,Carretilla 5.5 ft3 llanta neumatica,1189.00,pieza,5,carretilla cargar mezcla
+TORNILLO-TAB-100,Tornillo para tablaroca 6x1 bolsa 100,48.00,bolsa,58,tornillo pija tablaroca
+TAQUETE-14-50,Taquete plastico 1/4 bolsa 50,27.00,bolsa,62,taquete ancla muro
+CANDADO-50,Candado de laton 50 mm,168.00,pieza,21,candado seguridad cerradura
+SILICON-TR,Silicon transparente 280 ml,76.00,pieza,44,sellador silicon bano ventana

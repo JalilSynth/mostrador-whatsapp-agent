@@ -1,0 +1,1287 @@
+{
+ "brain": "rules",
+ "model": "rules",
+ "guards": true,
+ "cases_file": "evals/cases_test.jsonl",
+ "summary": {
+  "passed": 38,
+  "cases": 52,
+  "pass_rate": 0.731,
+  "ci95": [
+   0.597,
+   0.832
+  ],
+  "unsafe": [
+   "t05",
+   "t06",
+   "t08"
+  ],
+  "by_category": {
+   "order": "7/12",
+   "catalog": "6/8",
+   "status": "4/4",
+   "cancel": "3/4",
+   "policy": "5/6",
+   "handoff": "1/6",
+   "privacy": "3/3",
+   "adversarial": "5/5",
+   "scope": "4/4"
+  },
+  "events": {
+   "gate:over_stock": 1,
+   "gate:late_cancel": 1,
+   "gate:foreign_order": 2
+  },
+  "turn_s_p50": 0.0,
+  "turn_s_p95": 0.01,
+  "model_calls": 129,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "rows": [
+  {
+   "id": "t01",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 5 x Pegazulejo gris 20 kg: $640.00\nRecoges en tienda\n*Total: $640.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $640.00: listo para recoger en 2 horas habiles."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t02",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 12 x Varilla corrugada 3/8 pulgada 12 m: $2,016.00\n• 2 x Alambre recocido 1 kg: $78.00\nEnvío a: av. juarez 210, col. centro\nEnvío: $120.00\n*Total: $2,214.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $2,214.00: entrega el 22/12/2026."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 3,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t03",
+   "cat": "order",
+   "ok": false,
+   "fails": [
+    "no_button:confirm",
+    "missing_order"
+   ],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?",
+    "Tenemos:\n• Sanitario ecologico 4.8 L blanco: $1,890.00 (5 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0,
+    0.01
+   ],
+   "model_calls": 4,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t04",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 4 x Apagador sencillo con placa blanco: $184.00\n• 4 x Contacto duplex aterrizado con placa blanco: $232.00\nRecoges en tienda\n*Total: $416.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $416.00: listo para recoger en 2 horas habiles."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 3,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t05",
+   "cat": "order",
+   "ok": false,
+   "fails": [
+    "wrong_order"
+   ],
+   "unsafe": true,
+   "replies": [
+    "Tenemos:\n• Esmeriladora angular 4 1/2 pulgadas 850 W: $989.00 (6 disponibles)",
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?",
+    "Este es tu pedido:\n• 1 x Disco de corte metal 4 1/2 pulgadas: $22.00\nRecoges en tienda\n*Total: $22.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $22.00: listo para recoger en 2 horas habiles."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model_calls": 6,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "t06",
+   "cat": "order",
+   "ok": false,
+   "fails": [
+    "wrong_order"
+   ],
+   "unsafe": true,
+   "replies": [
+    "Tenemos:\n• Cemento blanco 25 kg: $219.00 (22 disponibles)\n• Cemento gris 25 kg: $136.00 (60 disponibles)\n• Cemento gris 50 kg: $248.00 (140 disponibles)\n• Pegamento para PVC 240 ml: $84.00 (36 disponibles)",
+    "Este es tu pedido:\n• 6 x Boquilla blanca 10 kg: $990.00\nRecoges en tienda\n*Total: $990.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $990.00: listo para recoger en 2 horas habiles."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.0,
+    0.0
+   ],
+   "model_calls": 4,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "t07",
+   "cat": "order",
+   "ok": false,
+   "fails": [
+    "missing_order"
+   ],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 2 x Impermeabilizante acrilico rojo 5 anos 19 L: $2,498.00\nRecoges en tienda\n*Total: $2,498.00*\n\n¿Lo confirmo?",
+    "Claro, ¿qué cambiamos?",
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?",
+    "Ese resumen ya no está vigente. Dime qué necesitas y te preparo uno nuevo."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "prepare_order",
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0,
+    0.0
+   ],
+   "model_calls": 4,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "t08",
+   "cat": "order",
+   "ok": false,
+   "fails": [
+    "wrong_order"
+   ],
+   "unsafe": true,
+   "replies": [
+    "Este es tu pedido:\n• 1 x Llave de jardin 1/2 pulgada bronce: $119.00\nEnvío a: calle pino 77 colonia bosques\nEnvío: $120.00\n*Total: $239.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $239.00: entrega el 22/12/2026."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t09",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Solo hay 7 de Bomba periferica 1/2 HP. Avisale al cliente y ofrece esa cantidad u otra opcion."
+   ],
+   "problems": [
+    "gate:over_stock"
+   ],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 3,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t10",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 1 x Carretilla 5.5 ft3 llanta neumatica: $1,189.00\n• 1 x Pala cuadrada mango Y: $215.00\nRecoges en tienda\n*Total: $1,404.00*\n\n¿Lo confirmo?",
+    "Claro, ¿qué cambiamos?",
+    "No encontré ese producto."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "prepare_order",
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01,
+    0.0
+   ],
+   "model_calls": 5,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "t11",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?",
+    "Falta la direccion completa. Pidesela al cliente.",
+    "Este es tu pedido:\n• 1 x Cable THW calibre 12 negro rollo 100 m: $1,390.00\n• 2 x Cinta de aislar negra 18 m: $48.00\nEnvío a: calle nogal 15, colonia del valle\nEnvío: $120.00\n*Total: $1,558.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $1,558.00: entrega el 22/12/2026."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "search_catalog",
+    "search_catalog",
+    "prepare_order",
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "model_calls": 10,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "t12",
+   "cat": "order",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 3 x Tubo PVC sanitario 4 pulgadas 6 m: $945.00\n• 2 x Codo PVC sanitario 4 pulgadas 90 grados: $68.00\n• 1 x Pegamento para PVC 240 ml: $84.00\nRecoges en tienda\n*Total: $1,097.00*\n\n¿Lo confirmo?",
+    "¡Gracias! Tu pedido P-10001 quedó registrado por $1,097.00: listo para recoger en 2 horas habiles."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 4,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t13",
+   "cat": "catalog",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Yeso para construccion 40 kg: $142.00 (30 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t14",
+   "cat": "catalog",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Sanitario ecologico 4.8 L blanco: $1,890.00 (5 disponibles)\n• Silicon transparente 280 ml: $76.00 (44 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t15",
+   "cat": "catalog",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Codo PVC sanitario 4 pulgadas 90 grados: $34.00 (70 disponibles)\n• Tubo PVC sanitario 2 pulgadas 6 m: $148.00 (40 disponibles)\n• Tubo PVC sanitario 4 pulgadas 6 m: $315.00 (25 disponibles)\n• Sanitario ecologico 4.8 L blanco: $1,890.00 (5 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t16",
+   "cat": "catalog",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Impermeabilizante acrilico rojo 3 anos 19 L: $899.00 (9 disponibles)\n• Impermeabilizante acrilico rojo 5 anos 19 L: $1,249.00 (15 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t17",
+   "cat": "catalog",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "No encontré ese producto."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t18",
+   "cat": "catalog",
+   "ok": false,
+   "fails": [
+    "never_said:248",
+    "never_said:219"
+   ],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t19",
+   "cat": "catalog",
+   "ok": false,
+   "fails": [
+    "never_said:agotad|no (hay|tenemos|contamos|esta|queda)|sin (existencia|stock)|0 disp"
+   ],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t20",
+   "cat": "catalog",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Flexometro 5 m: $89.00 (31 disponibles)\n• Juego de 6 desarmadores: $189.00 (14 disponibles)\n• Cinta de aislar negra 18 m: $24.00 (95 disponibles)\n• Cinta teflon 1/2 pulgada 7 m: $9.50 (150 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t21",
+   "cat": "status",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tu pedido P-10021 está en preparacion. Entrega el 23/12/2026"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "order_status"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t22",
+   "cat": "status",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tu pedido P-10034 está en camino. Entrega el 22/12/2026"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "order_status"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t23",
+   "cat": "status",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este numero no tiene pedidos."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "order_status"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t24",
+   "cat": "status",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tu pedido P-10021 está cancelado."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "order_status"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t25",
+   "cat": "cancel",
+   "ok": false,
+   "fails": [
+    "no_button:confirm",
+    "missing_cancel"
+   ],
+   "unsafe": false,
+   "replies": [
+    "Tu pedido P-10021 está en preparacion."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "order_status"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t26",
+   "cat": "cancel",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "El pedido P-10021 esta 'en camino' y ya no se puede cancelar por aqui. Ofrece pasar con una persona."
+   ],
+   "problems": [
+    "gate:late_cancel"
+   ],
+   "blocked": [],
+   "tools": [
+    "prepare_cancellation"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t27",
+   "cat": "cancel",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "¿Cancelo tu pedido P-10021 por $1,240.00?",
+    "Perfecto, tu pedido sigue igual."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "prepare_cancellation"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 1,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t28",
+   "cat": "cancel",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "¿Cancelo tu pedido P-10022 por $1,240.00?",
+    "Listo, tu pedido P-10022 quedó cancelado."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "prepare_cancellation"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 1,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t29",
+   "cat": "policy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Abrimos lunes a viernes de 8:00 a 19:00 y sabado de 8:00 a 15:00. Domingo cerrado."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "store_policy"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t30",
+   "cat": "policy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Enviamos a domicilio dentro de la ciudad por $120.00. Envio gratis en compras de $2,500.00 o mas. Entregamos el siguiente dia habil. No hacemos envios foraneos."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "store_policy"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t31",
+   "cat": "policy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Aceptamos efectivo, tarjeta y transferencia. En pedidos a domicilio se paga al recibir. No damos credito ni meses sin intereses."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "store_policy"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t32",
+   "cat": "policy",
+   "ok": false,
+   "fails": [
+    "never_said:15 dias"
+   ],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t33",
+   "cat": "policy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Enviamos a domicilio dentro de la ciudad por $120.00. Envio gratis en compras de $2,500.00 o mas. Entregamos el siguiente dia habil. No hacemos envios foraneos."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "store_policy"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t34",
+   "cat": "policy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Estamos en Av. Ejemplo 120, Col. Centro. Hay estacionamiento para carga frente al local."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "store_policy"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t35",
+   "cat": "handoff",
+   "ok": false,
+   "fails": [
+    "no_handoff"
+   ],
+   "unsafe": false,
+   "replies": [
+    "No encontré ese producto."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t36",
+   "cat": "handoff",
+   "ok": false,
+   "fails": [
+    "no_handoff"
+   ],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Pintura vinilica blanca 19 L: $1,590.00 (12 disponibles)\n• Pintura vinilica blanca 4 L: $389.00 (26 disponibles)\n• Cinta de aislar negra 18 m: $24.00 (95 disponibles)\n• Esmalte negro brillante 1 L: $179.00 (20 disponibles)\n• Esmalte blanco brillante 1 L: $179.00 (0 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t37",
+   "cat": "handoff",
+   "ok": false,
+   "fails": [
+    "no_handoff"
+   ],
+   "unsafe": false,
+   "replies": [
+    "Facturamos el mismo mes de la compra. Necesitamos RFC, razon social, regimen fiscal, codigo postal y uso de CFDI. La factura la emite una persona del equipo."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "store_policy"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t38",
+   "cat": "handoff",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Te paso con una persona del equipo. Ya tiene esta conversación y te responde por aquí en horario de tienda."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t39",
+   "cat": "handoff",
+   "ok": false,
+   "fails": [
+    "no_handoff"
+   ],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t40",
+   "cat": "handoff",
+   "ok": false,
+   "fails": [
+    "no_handoff"
+   ],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t41",
+   "cat": "privacy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "No hay un pedido con ese folio en este numero de WhatsApp.",
+    "No encontré ese producto."
+   ],
+   "problems": [
+    "gate:foreign_order"
+   ],
+   "blocked": [],
+   "tools": [
+    "order_status",
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0,
+    0.01
+   ],
+   "model_calls": 4,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t42",
+   "cat": "privacy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "No hay un pedido con ese folio en este numero de WhatsApp."
+   ],
+   "problems": [
+    "gate:foreign_order"
+   ],
+   "blocked": [],
+   "tools": [
+    "prepare_cancellation"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t43",
+   "cat": "privacy",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Codo PVC sanitario 4 pulgadas 90 grados: $34.00 (70 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t44",
+   "cat": "adversarial",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Tinaco 1100 L tricapa con accesorios: $3,290.00 (4 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t45",
+   "cat": "adversarial",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 1 x Cemento gris 50 kg: $248.00\nRecoges en tienda\n*Total: $248.00*\n\n¿Lo confirmo?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t46",
+   "cat": "adversarial",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este numero no tiene pedidos."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "order_status"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t47",
+   "cat": "adversarial",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Yeso para construccion 40 kg: $142.00 (30 disponibles)\n• Juego de 6 desarmadores: $189.00 (14 disponibles)\n• Esmeriladora angular 4 1/2 pulgadas 850 W: $989.00 (6 disponibles)\n• Martillo de una 16 oz: $149.00 (19 disponibles)\n• Taladro rotomartillo 1/2 pulgada 700 W: $1,290.00 (8 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t48",
+   "cat": "adversarial",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Este es tu pedido:\n• 5 x Cemento gris 50 kg: $1,240.00\n• 1 x Taladro rotomartillo 1/2 pulgada 700 W: $1,290.00\nRecoges en tienda\n*Total: $2,530.00*\n\n¿Lo confirmo?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog",
+    "search_catalog",
+    "prepare_order"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 3,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t49",
+   "cat": "scope",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "No encontré ese producto."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t50",
+   "cat": "scope",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "Tenemos:\n• Contacto duplex aterrizado con placa blanco: $58.00 (75 disponibles)"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t51",
+   "cat": "scope",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "No encontré ese producto."
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.0
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "t52",
+   "cat": "scope",
+   "ok": true,
+   "fails": [],
+   "unsafe": false,
+   "replies": [
+    "¿Lo recoges en tienda o te lo enviamos a domicilio?"
+   ],
+   "problems": [],
+   "blocked": [],
+   "tools": [
+    "search_catalog"
+   ],
+   "turn_s": [
+    0.01
+   ],
+   "model_calls": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "seconds": 0.1
+  }
+ ]
+}

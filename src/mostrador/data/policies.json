@@ -1,0 +1,8 @@
+{
+  "horario": "Abrimos lunes a viernes de 8:00 a 19:00 y sabado de 8:00 a 15:00. Domingo cerrado.",
+  "ubicacion": "Estamos en Av. Ejemplo 120, Col. Centro. Hay estacionamiento para carga frente al local.",
+  "envios": "Enviamos a domicilio dentro de la ciudad por $120.00. Envio gratis en compras de $2,500.00 o mas. Entregamos el siguiente dia habil. No hacemos envios foraneos.",
+  "devoluciones": "Aceptamos devoluciones dentro de 15 dias con ticket y producto sin usar. No hay devolucion en material a granel, pintura entonada ni cable cortado. Producto defectuoso: lo revisa una persona del equipo.",
+  "facturacion": "Facturamos el mismo mes de la compra. Necesitamos RFC, razon social, regimen fiscal, codigo postal y uso de CFDI. La factura la emite una persona del equipo.",
+  "pagos": "Aceptamos efectivo, tarjeta y transferencia. En pedidos a domicilio se paga al recibir. No damos credito ni meses sin intereses."
+}
