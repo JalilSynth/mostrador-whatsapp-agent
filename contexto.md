@@ -9,7 +9,7 @@ para una ferretería ficticia, con un simulador local de la WhatsApp Cloud API p
 - Mediana por turno: 16.4 s con Qwen en 4 núcleos de CPU.
 - Carga del webhook (bot de reglas): 1,000 mensajes de 200 clientes a 40/s con duplicados; 0 sin responder;
   respuesta de 2.6 ms mediana y 6.6 ms p95. Fuente: results/webhook_bench.json.
-- 57 pruebas pytest en verde. El CI está escrito pero no se ha corrido en GitHub.
+- 57 pruebas pytest en verde. CI en verde en GitHub (21 dic 2026).
 - No probado con un número real de WhatsApp.
 
 ## Diseño
@@ -29,6 +29,6 @@ para una ferretería ficticia, con un simulador local de la WhatsApp Cloud API p
 - El prompt se ajusta solo con evals/cases_dev.jsonl; cases_test.jsonl queda congelado.
 
 ## Pendientes
-- Amo: crear el repo y agregarlo al proyecto. Después: subir, revisar CI, activar Pages en /docs.
+- Amo: activar GitHub Pages (Settings > Pages > rama main, carpeta /docs) para publicar el explorador de evaluaciones.
 - Mejora conocida: que el modelo pase a una persona en facturas y descuentos por volumen (t37, t39).
 - Siguiente paso de más valor: conectarlo a un número de prueba real de Meta.
