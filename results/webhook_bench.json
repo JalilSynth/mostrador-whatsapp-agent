@@ -1,0 +1,14 @@
+{
+ "customers": 200,
+ "messages_per_second": 40,
+ "messages_sent": 1000,
+ "webhook_posts": 3706,
+ "stored_messages": 1000,
+ "unanswered_messages": 0,
+ "replies": 650,
+ "replies_seen_by_customers": 650,
+ "failed_sends": 0,
+ "ack_ms_p50": 2.6,
+ "ack_ms_p95": 6.6,
+ "ack_ms_max": 14.8
+}

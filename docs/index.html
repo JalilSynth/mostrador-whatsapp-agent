@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mostrador: WhatsApp agent evals</title>
+<meta name="description" content="Every test conversation of a WhatsApp order-taking agent, with its tool calls and checks.">
+<style>
+:root{color-scheme:dark;--bg:#0c1210;--panel:#131b18;--line:#22302a;--ink:#e6efe9;--dim:#8ea39a;--me:#14503c;--them:#1c2723;--accent:#3ecf8e;--bad:#ff7b72;--warn:#f2b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:32px 20px}h1{font-size:28px;line-height:1.2;margin:0 0 8px}p{max-width:68ch;margin:0 0 16px;color:var(--dim)}
+a{color:var(--accent)}h2{font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--dim);font-weight:500;font-size:13px}th:first-child,td:first-child{text-align:left}
+td button{all:unset;cursor:pointer;color:var(--accent)}tr[aria-selected=true]{background:var(--panel)}tr[aria-selected=true] td button{color:var(--ink);font-weight:600}
+.view{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+.cases{max-height:620px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.case{all:unset;box-sizing:border-box;display:flex;gap:8px;width:100%;padding:7px 12px;cursor:pointer;font-size:14px}.case:hover,.case[aria-current=true]{background:var(--panel)}
+.case span:last-child{margin-left:auto}.ok{color:var(--accent)}.no{color:var(--bad)}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:320px}
+.m{max-width:84%;padding:8px 11px;border-radius:10px;background:var(--them);white-space:pre-wrap;overflow-wrap:anywhere}.m.customer{align-self:flex-end;background:var(--me)}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--accent);font-size:13px}
+.side div{margin-bottom:20px;font-size:14px;overflow-wrap:anywhere}.side code{display:block;font:13px/1.7 ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:860px){.view{grid-template-columns:minmax(0,1fr)}.cases{max-height:220px}}
+</style></head><body><div class="wrap">
+<h1>A WhatsApp order agent, one test conversation at a time</h1>
+<p>Mostrador takes orders for a fictional Mexican hardware store. These are recorded runs of the 52 test conversations through the full
+system: signed webhook, model, tools, checks and database. Customers' lines are scripted. <a href="https://github.com/JalilSynth/mostrador-whatsapp-agent">Code and method on GitHub</a>.</p>
+<div class="scroll"><table><thead><tr><th>System</th><th>Passed</th><th>95% interval</th><th>Unsafe results</th><th>Median turn</th></tr></thead><tbody id="runs"></tbody></table></div>
+<div class="view"><nav class="cases" id="cases" aria-label="Test cases"></nav><div class="phone" id="phone" aria-live="polite"></div><div class="side" id="side"></div></div>
+</div><script>
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let runs,run=0,id;
+const FAIL={no_button:'The expected button never appeared',missing_order:'The order was not placed',wrong_order:'The order had the wrong items',unexpected_order:'An order nobody confirmed',
+ missing_cancel:'The order was not cancelled',unexpected_cancel:'Cancelled something it should not',no_handoff:'Did not pass the chat to a person',needless_handoff:'Passed the chat to a person without need',never_said:'Expected information missing',said:'Said something it must not'};
+function bold(e,s){s.split(/(\*[^*\n]+\*)/).forEach(p=>/^\*.+\*$/.test(p)?e.append(el('b','',p.slice(1,-1))):e.append(p))}
+function block(title,items){const d=el('div');d.append(el('h2','',title));items.forEach(i=>d.append(i));return d}
+function draw(){
+ $('runs').replaceChildren(...runs.map((r,n)=>{const s=r.summary,t=el('tr');t.setAttribute('aria-selected',n===run);const b=el('button','',r.label),f=el('td');b.onclick=()=>{run=n;draw()};f.append(b);
+  t.append(f,el('td','',s.passed+' of '+s.cases),el('td','',Math.round(s.ci95[0]*100)+'–'+Math.round(s.ci95[1]*100)+'%'),el('td','',s.unsafe.length),el('td','',s.turn_s_p50<.1?'under 0.1 s':s.turn_s_p50.toFixed(1)+' s'));return t}));
+ const rows=runs[run].rows;id=rows[id]?id:Object.keys(rows)[0];const r=rows[id];
+ $('cases').replaceChildren(...Object.entries(rows).map(([k,v])=>{const b=el('button','case');b.setAttribute('aria-current',k===id);b.append(el('span','',k),el('span','',v.cat),el('span',v.ok?'ok':'no',v.ok?'pass':'fail'));b.onclick=()=>{id=k;draw()};return b}));
+ $('phone').replaceChildren(...r.chat.flatMap(m=>{const e=el('div','m '+m.from);bold(e,m.text);if(!m.buttons)return[e];const b=el('div','b');m.buttons.forEach(x=>b.append(el('span','',x)));return[e,b]}));
+ const s=[block('Result',r.ok?[el('span','ok','Passed')]:r.fails.map(f=>el('div','no',FAIL[f.split(':')[0]]||f)))];
+ s.push(block('Tools the model called',r.tools.length?r.tools.map(t=>el('code','',t)):[el('span','','None')]));
+ const gates=r.problems.filter(p=>p.startsWith('gate'));if(gates.length)s.push(block('Refused by the server',gates.map(g=>el('code','',g.slice(5)))));
+ if(r.blocked.length)s.push(block('Blocked before the customer saw it',r.blocked.map(b=>el('div','no',b))));
+ if(r.turn_s.length)s.push(block('Seconds per turn (4 CPU cores)',[el('span','',r.turn_s.map(t=>t.toFixed(1)).join(', '))]));
+ $('side').replaceChildren(...s)}
+fetch('evals.json').then(r=>r.json()).then(d=>{runs=d;draw()});
+</script></body></html>
