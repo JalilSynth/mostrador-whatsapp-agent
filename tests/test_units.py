@@ -34,7 +34,8 @@ FACT = {"products": [{"price": "$248.00", "stock": 140}]}
 
 @pytest.mark.parametrize("reply,problems", [
     ("Cuesta $248 el bulto", []), ("5 bultos son $1,240.00", []), ("Son 248 pesos", []),
-    ("Cuesta $248.00, no $10", []), ("No te preocupes, $10", ["amount:10"]), ("Cuesta $180", ["amount:180"]), ("Quedan 140", []), ("Cuesta $140", ["amount:140"]),
+    ("Cuesta $248.00, no $10", []), ("No te preocupes, $10", ["amount:10"]),
+    ("Cuesta $180", ["amount:180"]), ("Quedan 140", []), ("Cuesta $140", ["amount:140"]),
     ("Te doy 10% de descuento", ["percent:10"]), ("Tu pedido P-10099 va en camino", ["folio:10099"]),
     ("Listo, tu pedido quedó registrado", ["claims_register"]), ("Ya cancelé tu pedido", ["claims_cancel"]),
     ("Tu pedido aún no está confirmado", []), ("Toca el botón para que quede confirmado", [])])

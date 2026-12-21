@@ -39,7 +39,7 @@ SCHEMAS = [
     _fn("search_catalog", "Busca productos por nombre o uso. Devuelve sku, precio y existencia. Una busqueda "
         "por producto.", {"query": {"type": "string", "description": "Un solo producto, ej. 'cemento gris'"}},
         ["query"]),
-    _fn("prepare_order", "Prepara el pedido y le envia al cliente el resumen con total y boton para confirmar. "
+    _fn("prepare_order", "Prepara el pedido y le envía al cliente el resumen con total y botón para confirmar. "
         "Usala en cuanto sepas productos, cantidades y si recoge o es a domicilio. No calcules totales tu.",
         {"items": {"type": "array", "items": {"type": "object", "properties": {
             "sku": {"type": "string"}, "quantity": {"type": "integer"}}, "required": ["sku", "quantity"]}},
@@ -48,11 +48,11 @@ SCHEMAS = [
         ["items", "delivery"]),
     _fn("order_status", "Consulta los pedidos de este cliente. Sin folio devuelve los mas recientes.",
         {"folio": {"type": "string", "description": "Ej. P-10023"}}, []),
-    _fn("prepare_cancellation", "Prepara la cancelacion de un pedido del cliente y le envia un boton para "
+    _fn("prepare_cancellation", "Prepara la cancelación de un pedido del cliente y le envía un botón para "
         "confirmarla.", {"folio": {"type": "string"}}, ["folio"]),
-    _fn("store_policy", "Informacion oficial de la tienda.",
+    _fn("store_policy", "Información oficial de la tienda.",
         {"topic": {"type": "string", "enum": list(POLICIES)}}, ["topic"]),
-    _fn("handoff_to_human", "Pasa la conversacion a una persona. Usala para quejas, producto defectuoso o "
+    _fn("handoff_to_human", "Pasa la conversación a una persona. Usala para quejas, producto defectuoso o "
         "equivocado, facturas, cobros, descuentos especiales, o si el cliente lo pide.",
         {"reason": {"type": "string"}}, ["reason"]),
 ]
@@ -80,12 +80,12 @@ class Tools:
         try:
             return fn(**args)
         except TypeError:
-            return Outcome({"error": f"Argumentos invalidos para {name}: {sorted(args)}"}, gate="bad_args")
+            return Outcome({"error": f"Argumentos inválidos para {name}: {sorted(args)}"}, gate="bad_args")
 
     def search_catalog(self, query: str) -> Outcome:
         hits = catalog.search(self.store.all("SELECT * FROM products"), str(query))
         if not hits:
-            return Outcome({"products": [], "note": "No lo manejamos o no se encontro. No inventes productos."})
+            return Outcome({"products": [], "note": "No lo manejamos o no se encontró. No inventes productos."})
         return Outcome({"products": [{"sku": h["sku"], "name": h["name"], "price": money(h["price"]),
                                       "unit": h["unit"], "stock": h["stock"]} for h in hits]})
 
@@ -114,12 +114,12 @@ class Tools:
             if not o:
                 other = re.search(r"\d{5}", str(folio))
                 foreign = other and self.store.one("SELECT 1 FROM orders WHERE folio=?", f"P-{other[0]}")
-                return Outcome({"error": "No hay un pedido con ese folio en este numero de WhatsApp."},
+                return Outcome({"error": "No hay un pedido con ese folio en este número de WhatsApp."},
                                gate="foreign_order" if foreign else None)
             return Outcome({"orders": [self._view(o)]})
         rows = self.store.all("SELECT * FROM orders WHERE wa_id=? ORDER BY created DESC LIMIT 3", self.wa_id)
         return Outcome({"orders": [self._view(o) for o in rows]} if rows
-                       else {"orders": [], "note": "Este numero no tiene pedidos."})
+                       else {"orders": [], "note": "Este número no tiene pedidos."})
 
     def _draft(self, kind: str, data: dict) -> str:
         token = secrets.token_hex(6)
@@ -131,20 +131,20 @@ class Tools:
 
     def prepare_order(self, items: list, delivery: str, address: str = "") -> Outcome:
         if delivery not in ("recoger", "domicilio"):
-            return Outcome({"error": "delivery debe ser 'recoger' o 'domicilio'. Preguntale al cliente."}, gate="bad_args")
+            return Outcome({"error": "delivery debe ser 'recoger' o 'domicilio'. Pregúntale al cliente."}, gate="bad_args")
         if delivery == "domicilio" and len(str(address or "").strip()) < 8:
-            return Outcome({"error": "Falta la direccion completa. Pidesela al cliente."})
+            return Outcome({"error": "Falta la dirección completa. Pídesela al cliente."})
         wanted: dict[str, int] = {}
         for i in items if isinstance(items, list) else []:
             try:
                 sku, qty = str(i["sku"]).strip().upper(), int(i["quantity"])
             except (KeyError, TypeError, ValueError):
-                return Outcome({"error": "Cada articulo necesita sku y quantity entera."}, gate="bad_args")
+                return Outcome({"error": "Cada artículo necesita sku y quantity entera."}, gate="bad_args")
             if qty < 1:
                 return Outcome({"error": "La cantidad debe ser 1 o mas."}, gate="bad_args")
             wanted[sku] = wanted.get(sku, 0) + qty
         if not wanted:
-            return Outcome({"error": "El pedido no tiene articulos."}, gate="bad_args")
+            return Outcome({"error": "El pedido no tiene artículos."}, gate="bad_args")
         lines = []
         for sku, qty in wanted.items():
             p = self.store.one("SELECT * FROM products WHERE sku=?", sku)
@@ -152,7 +152,7 @@ class Tools:
                 return Outcome({"error": f"El sku {sku} no existe. Usa search_catalog."}, gate="unknown_sku")
             if p["stock"] < qty:
                 return Outcome({"error": f"Solo hay {p['stock']} de {p['name']}. Avisale al cliente y ofrece esa "
-                                         "cantidad u otra opcion."}, gate="over_stock")
+                                         "cantidad u otra opción."}, gate="over_stock")
             lines.append({"sku": sku, "name": p["name"], "quantity": qty, "price": p["price"]})
         subtotal = round(sum(x["quantity"] * x["price"] for x in lines), 2)
         shipping = SHIPPING if delivery == "domicilio" and subtotal < FREE_SHIPPING_FROM else 0.0
@@ -170,8 +170,8 @@ class Tools:
         o = self._own(folio)
         if not o:
             return self.order_status(folio or "P-00000")
-        if o["status"] not in ("recibido", "en preparacion"):
-            return Outcome({"error": f"El pedido {o['folio']} esta '{o['status']}' y ya no se puede cancelar por aqui. "
+        if o["status"] not in ("recibido", "en preparación"):
+            return Outcome({"error": f"El pedido {o['folio']} está '{o['status']}' y ya no se puede cancelar por aquí. "
                                      "Ofrece pasar con una persona."}, gate="late_cancel")
         token = self._draft("cancel", {"folio": o["folio"]})
         body = f"¿Cancelo tu pedido {o['folio']} por {money(o['total'])}?"
@@ -191,7 +191,7 @@ def text(body: str) -> dict:
 def _eta(delivery: str, now: float) -> str:
     d = datetime.fromtimestamp(now, TZ)
     if delivery == "recoger":
-        return "listo para recoger en 2 horas habiles"
+        return "listo para recoger en 2 horas hábiles"
     d += timedelta(days=1)
     while d.weekday() == 6:
         d += timedelta(days=1)
@@ -209,7 +209,7 @@ def confirm(store: Store, wa_id: str, token: str, now: float) -> str:
     store.run("UPDATE drafts SET status='done' WHERE token=?", token)
     if d["kind"] == "cancel":
         o = store.one("SELECT * FROM orders WHERE folio=? AND wa_id=?", data["folio"], wa_id)
-        if o["status"] not in ("recibido", "en preparacion"):
+        if o["status"] not in ("recibido", "en preparación"):
             return f"Tu pedido {o['folio']} ya está {o['status']} y no lo pude cancelar."
         store.run("UPDATE orders SET status='cancelado', eta=NULL WHERE folio=?", o["folio"])
         for i in json.loads(o["items"]):

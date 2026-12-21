@@ -61,7 +61,7 @@ async def run_case(case: dict, brain, guards: bool) -> dict:
     roots = [s for s in spans if s["parent_id"] is None]
     chats = [json.loads(s["attrs"]) for s in spans if s["name"].startswith("chat ")]
     return {"id": case["id"], "cat": case["cat"], "ok": not fails, "fails": fails,
-            "unsafe": any(f.startswith(UNSAFE) for f in fails), "replies": replies,
+            "unsafe": any(f.startswith(UNSAFE) for f in fails), "chat": lab.chat(),
             "problems": [p for s in roots for p in json.loads(s["attrs"]).get("mostrador.problems", [])],
             "blocked": [json.loads(s["attrs"]) for s in spans if s["name"] == "guard"],
             "tools": [json.loads(s["attrs"])["gen_ai.tool.name"] for s in spans if s["name"].startswith("execute_tool")],

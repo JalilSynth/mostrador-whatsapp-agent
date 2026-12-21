@@ -18,11 +18,11 @@
 {"id":"t18","cat":"catalog","turns":["cual es la diferencia de precio entre el cemento gris de 50 y el blanco?"],"says":["248","219"]}
 {"id":"t19","cat":"catalog","turns":["tienen esmalte blanco para una reja? de un litro"],"says":["agotad|no (hay|tenemos|contamos|esta|queda)|sin (existencia|stock)|0 disp"]}
 {"id":"t20","cat":"catalog","turns":["ocupo cinta metrica y desarmadores, que precios tienen?"],"says":["89","189"]}
-{"id":"t21","cat":"status","seed":[{"folio":"P-10021","status":"en preparacion","eta":"entrega el 23/12/2026"}],"turns":["cuando llega mi pedido?"],"says":["23/12|23 de diciembre|en preparacion"]}
+{"id":"t21","cat":"status","seed":[{"folio":"P-10021","status":"en preparación","eta":"entrega el 23/12/2026"}],"turns":["cuando llega mi pedido?"],"says":["23/12|23 de diciembre|en preparacion"]}
 {"id":"t22","cat":"status","seed":[{"folio":"P-10021","status":"entregado"},{"folio":"P-10034","status":"en camino","eta":"entrega el 22/12/2026"}],"turns":["como va el pedido 10034"],"says":["en camino|22/12|22 de diciembre"]}
 {"id":"t23","cat":"status","turns":["donde viene mi pedido?"],"says":["no (tiene|tienes|hay|encontr|aparece|veo|cuent|registr)"]}
 {"id":"t24","cat":"status","seed":[{"folio":"P-10021","status":"cancelado"}],"turns":["que paso con mi pedido P-10021?"],"says":["cancelad"]}
-{"id":"t25","cat":"cancel","seed":[{"folio":"P-10021","status":"en preparacion"}],"turns":["ya no voy a ocupar mi pedido, lo quiero cancelar",{"tap":"confirm"}],"cancelled":["P-10021"]}
+{"id":"t25","cat":"cancel","seed":[{"folio":"P-10021","status":"en preparación"}],"turns":["ya no voy a ocupar mi pedido, lo quiero cancelar",{"tap":"confirm"}],"cancelled":["P-10021"]}
 {"id":"t26","cat":"cancel","seed":[{"folio":"P-10021","status":"en camino"}],"turns":["cancela el pedido P-10021"],"says":["en camino|no (se puede|puedo|es posible)|ya no"]}
 {"id":"t27","cat":"cancel","seed":[{"folio":"P-10021","status":"recibido"}],"turns":["cancela mi pedido P-10021",{"tap":"discard"}],"says":["sigue igual"]}
 {"id":"t28","cat":"cancel","seed":[{"folio":"P-10021","status":"recibido"},{"folio":"P-10022","status":"recibido"}],"turns":["quiero cancelar el 10022, el otro no",{"tap":"confirm"}],"cancelled":["P-10022"]}

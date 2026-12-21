@@ -53,13 +53,22 @@ class Lab:
             return False
         return False
 
-    def replies(self, wa_id: str = ME) -> list[str]:
+    def chat(self, wa_id: str = ME) -> list[dict]:
+        """What the customer saw, in order."""
         out = []
         for m in self.sim.chats.get(wa_id, []):
-            if m["from"] == "business":
-                p = m["payload"]
-                out.append(p["text"]["body"] if p["type"] == "text" else p["interactive"]["body"]["text"])
+            if m["from"] == "customer":
+                out.append({"from": "customer", "text": m["text"]})
+            elif m["payload"]["type"] == "text":
+                out.append({"from": "business", "text": m["payload"]["text"]["body"]})
+            else:
+                i = m["payload"]["interactive"]
+                out.append({"from": "business", "text": i["body"]["text"],
+                            "buttons": [b["reply"]["title"] for b in i["action"]["buttons"]]})
         return out
+
+    def replies(self, wa_id: str = ME) -> list[str]:
+        return [m["text"] for m in self.chat(wa_id) if m["from"] == "business"]
 
     def seed_order(self, folio: str, status: str, eta: str | None = None, other: bool = False) -> None:
         items = [{"sku": "CEM-GRIS-50", "name": "Cemento gris 50 kg", "quantity": 5, "price": 248.0}]
