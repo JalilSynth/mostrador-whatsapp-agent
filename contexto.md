@@ -29,6 +29,6 @@ para una ferretería ficticia, con un simulador local de la WhatsApp Cloud API p
 - El prompt se ajusta solo con evals/cases_dev.jsonl; cases_test.jsonl queda congelado.
 
 ## Pendientes
-- Amo: activar GitHub Pages (Settings > Pages > rama main, carpeta /docs) para publicar el explorador de evaluaciones.
+- Explorador de evaluaciones publicado en https://jalilsynth.github.io/mostrador-whatsapp-agent/ (Pages, main /docs).
 - Mejora conocida: que el modelo pase a una persona en facturas y descuentos por volumen (t37, t39).
 - Siguiente paso de más valor: conectarlo a un número de prueba real de Meta.

@@ -3,6 +3,8 @@
 Mostrador answers a shop's WhatsApp. It finds products, takes orders, checks and cancels them, and passes the chat to a
 person when it should. The demo shop is a fictional Mexican hardware store, so conversations are in Spanish.
 
+**[Read the 52 test conversations online](https://jalilsynth.github.io/mostrador-whatsapp-agent/)**, with what each model did, passed and failed.
+
 It runs on a laptop with no Meta account and no API key: the repo includes a local simulator of the WhatsApp Cloud API.
 
 | Customer's phone (simulator) | Operator console with live traces |
@@ -38,7 +40,7 @@ The prompt was adjusted only on 16 separate development cases. An early partial 
 fixed Spanish accents in the catalog and prompts, and all systems were run again. I wrote both the cases and the rules baseline,
 and customers' lines are fixed, so treat this as a regression suite, not as proof of how real customers would behave.
 
-You can read every conversation in the evals explorer: run `python -m http.server -d docs` and open http://localhost:8000.
+You can read every conversation in the [evals explorer](https://jalilsynth.github.io/mostrador-whatsapp-agent/).
 
 **Webhook load test:** 1,000 messages from 200 customers at 40 per second, with 25% of webhooks duplicated and 25% delayed at
 random. All 1,000 were stored once and answered, with 650 replies because bursts are grouped. The webhook answered in 2.6 ms at the
