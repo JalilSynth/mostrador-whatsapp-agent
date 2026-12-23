@@ -7,3 +7,8 @@ __pycache__/
 *.db-*
 models/
 .env
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars

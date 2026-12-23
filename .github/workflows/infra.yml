@@ -1,0 +1,48 @@
+name: infra
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+      - name: Tests with fake providers (no Azure account)
+        run: terraform test
+
+  image:
+    runs-on: ubuntu-latest
+    needs: terraform
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/jalilsynth/mostrador-whatsapp-agent
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t "$IMAGE:${{ github.sha }}" .
+      - name: Send a message to the container and wait for the answer
+        run: |
+          docker run -d --name demo -p 9000:9000 "$IMAGE:${{ github.sha }}"
+          python3 scripts/smoke.py http://127.0.0.1:9000 || { docker logs demo; exit 1; }
+      - name: Publish the tested image
+        if: github.event_name == 'push' && contains(fromJSON('["main", "feat/terraform-azure"]'), github.ref_name)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag "$IMAGE:${{ github.sha }}" "$IMAGE:demo"
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:demo"

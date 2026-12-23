@@ -24,6 +24,12 @@ para una ferretería ficticia, con un simulador local de la WhatsApp Cloud API p
   cifra de terceros). Número de prueba gratis, hasta 5 teléfonos.
 - Meta prohíbe asistentes de IA de propósito general en la plataforma; un bot de atención de un negocio sí se permite.
 
+## Despliegue con Terraform (rama feat/terraform-azure, 22 dic 2026)
+- Dockerfile, infra/ (Azure Container Apps), .github/workflows/infra.yml y scripts/smoke.py.
+- Probado: imagen local respondiendo un mensaje con 0.25 CPU y 512 MB; terraform validate y 4 pruebas con proveedores simulados.
+- NO probado: plan, apply y destroy contra Azure. Los corre Jalil con su cuenta Azure for Students.
+- Región centralus porque su suscripción solo acepta algunas (ver infra/README.md de ciencia-que-fluye).
+
 ## Reglas
 - Commits solo como JalilSynth, sin coautores. README en inglés. Presupuesto $0. Solo cifras medidas.
 - El prompt se ajusta solo con evals/cases_dev.jsonl; cases_test.jsonl queda congelado.
